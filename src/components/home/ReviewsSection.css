@@ -1,0 +1,268 @@
+.reviews-section {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reviews__bg-nilushka {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 92%;
+  max-height: 760px;
+  width: auto;
+  object-fit: contain;
+  object-position: top left;
+  transform: translateX(-32%);
+  opacity: 0.40;
+  filter: drop-shadow(0 0 36px rgba(37, 99, 235, 0.24));
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 35%, transparent 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 35%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.reviews-section .container,
+.chits-flow {
+  position: relative;
+  z-index: 1;
+}
+
+.reviews-section .section-header {
+  margin-bottom: 2rem;
+}
+
+.chits-flow {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 2rem 0;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 4%,
+    #000000 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 4%,
+    #000000 96%,
+    transparent 100%
+  );
+}
+
+.chits-flow__track {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  width: max-content;
+}
+
+.chits-flow__track--left {
+  animation: chitsFlowLeft 34s linear infinite;
+}
+
+.chits-flow__track--right {
+  animation: chitsFlowRight 36s linear infinite;
+}
+
+.chits-flow:hover .chits-flow__track {
+  animation-play-state: paused;
+}
+
+@keyframes chitsFlowLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes chitsFlowRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes chitAngleFloat {
+  0% {
+    transform: translateY(var(--chit-y, 0px)) rotate(var(--chit-tilt-a, -3deg));
+  }
+  50% {
+    transform: translateY(calc(var(--chit-y, 0px) - 8px)) rotate(var(--chit-tilt-b, 3deg));
+  }
+  100% {
+    transform: translateY(var(--chit-y, 0px)) rotate(var(--chit-tilt-a, -3deg));
+  }
+}
+
+.chit-card {
+  position: relative;
+  flex: 0 0 clamp(280px, 31vw, 430px);
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 0.55rem 0.55rem 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 12px 26px -12px rgba(15, 23, 42, 0.16),
+    0 4px 10px -4px rgba(15, 23, 42, 0.08);
+  animation: chitAngleFloat var(--float-duration, 5.5s) ease-in-out var(--float-delay, 0s) infinite;
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+  cursor: pointer;
+}
+
+.chit-card:hover {
+  animation-play-state: paused;
+  transform: rotate(0deg) translateY(-6px) scale(1.04);
+  box-shadow: var(--shadow-lg);
+  z-index: 3;
+}
+
+.chit-card__tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 54px;
+  height: 16px;
+  background: rgba(251, 191, 36, 0.48);
+  border: 1px solid rgba(217, 119, 6, 0.18);
+  backdrop-filter: blur(2px);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.chit-card__frame {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #fffdf7;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.chit-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chit-card__fallback {
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 21px,
+    rgba(37, 99, 235, 0.09) 22px
+  );
+}
+
+.chit-card__fallback svg {
+  color: var(--accent-primary);
+  margin-bottom: 0.35rem;
+}
+
+.chit-card__fallback code {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+}
+
+.chit-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.chit-card__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent-primary);
+}
+
+/* Lightbox Modal */
+.chit-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(11, 17, 32, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.chit-lightbox__box {
+  position: relative;
+  max-width: 760px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.chit-lightbox__img {
+  width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.chit-lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-dark);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+  .reviews__bg-nilushka {
+    height: 55%;
+    opacity: 0.08;
+    transform: translateX(-26%);
+  }
+
+  .chit-card {
+    flex: 0 0 78vw;
+  }
+}

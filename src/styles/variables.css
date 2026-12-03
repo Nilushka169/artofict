@@ -1,0 +1,50 @@
+:root {
+  /* Core Palette - Clean Light + Tech Indigo/Cyan for O/L ICT */
+  --bg-primary: #ffffff;
+  --bg-subtle: #fcf8f8;
+  --bg-muted: #f9f1f1;
+  --bg-dark: #200b0b;
+  --bg-dark-card: #271111;
+
+  --text-primary: #2a0f0f;
+  --text-secondary: #694747;
+  --text-muted: #8b6464;
+
+  --accent-primary: #e63030;
+  --accent-primary-hover: #db3131;
+  --accent-secondary: #7a0101;
+  --accent-soft: rgba(235, 37, 37, 0.08);
+  --accent-border: rgba(204, 31, 31, 0.22);
+
+  --success: #10b981;
+  --warning: #f59e0b;
+
+  --border-light: #f0e2e2;
+  --border-subtle: rgba(42, 15, 15, 0.08);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-bg: 'CustomBackground', var(--font-heading), sans-serif;
+  --font-maintwo: 'CustomMainTwo', var(--font-heading), sans-serif;
+  --font-paragraph: 'CustomParagraph', var(--font-sans), sans-serif;
+  --font-main: 'CustomMain', var(--font-heading), sans-serif;
+
+  /* Spacing & Radius */
+  --nav-height: 78px;
+  --container-max: 1220px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(42, 15, 15, 0.06);
+  --shadow-md: 0 10px 30px -10px rgba(42, 15, 15, 0.1);
+  --shadow-lg: 0 24px 48px -12px rgba(42, 15, 15, 0.14);
+  --shadow-glow: 0 12px 28px -6px rgba(235, 37, 37, 0.35);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

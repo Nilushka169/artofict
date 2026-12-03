@@ -78,10 +78,9 @@ export default function LprMarksPage() {
             <Award size={14} />
             <span>LPR Marks Portal</span>
           </div>
-          <h1 className="section-title">LPR Paper Marks</h1>
+          <h1 className="section-title"><span className="hero__title-accent">LPR </span>m%Yak m;% ,l=Kq</h1>
           <p className="section-subtitle">
-            Type your Index Number to filter the table in real time, or browse the grade-wise
-            results below.
+            Tfí kj;u <span className="hero__title-accent">LPR</span> ,l=Kq <span className="hero__title-accent">Marks</span> ne,Sug Tfí o¾Yl wxlh <span className="hero__title-accent">Index</span> fhduq lrkak¦ ke;fyd;a my; oelafjk fY%aKs wkqj j¾. lr we;s ,ehsia;=j msßlaikak'
           </p>
         </div>
 

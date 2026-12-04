@@ -91,7 +91,7 @@ export default function LprMarksPage() {
               <input
                 type="text"
                 className="lpr-search-input"
-                placeholder="Type Index No to filter (e.g. NP4821)"
+                placeholder="Type Your Index Number (e.g. NP4821)"
                 value={indexInput}
                 onChange={(e) => setIndexInput(e.target.value)}
                 aria-label="Filter by Student Index Number"

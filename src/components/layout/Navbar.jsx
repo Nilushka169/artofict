@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Code2, Menu, Trophy, X } from 'lucide-react';
+import { Code2, Lock, Menu, Trophy, X } from 'lucide-react';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -98,6 +98,15 @@ export default function Navbar() {
             <Trophy size={16} />
             <span>Annual Competition</span>
           </a>
+          <Link
+            to="/admin"
+            className="navbar__admin-btn"
+            aria-label="Admin Login"
+            title="Admin Login"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Lock size={15} />
+          </Link>
         </nav>
 
         <button
@@ -144,6 +153,15 @@ export default function Navbar() {
             <Trophy size={16} />
             <span>Annual Competition</span>
           </a>
+          <Link
+            to="/admin"
+            className="navbar__admin-btn navbar__admin-btn--mobile"
+            aria-label="Admin Login"
+            title="Admin Login"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Lock size={15} />
+          </Link>
         </div>
       )}
     </header>

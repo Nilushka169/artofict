@@ -15,6 +15,9 @@ export default function TimetableSection() {
       <div className="timetable-bg-text" aria-hidden="true">
         <span>foieïnrhg</span>
       </div>
+      <div className="timetable-bg-text2" aria-hidden="true">
+        <span>{new Date().getFullYear()}</span>
+      </div>
       <div className="container timetable-content">
         <div className="section-header">
           <div className="section-eyebrow">

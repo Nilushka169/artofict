@@ -34,12 +34,12 @@ export default function CompetitionSection() {
           </p>
           <div className="competition__actions">
             <a
-              href="https://wa.me/94770000000?text=Hello!%20I%20want%20to%20register%20for%20the%20Annual%20ICT%20Competition."
+              href="https://artofictcompetition.vercel.app/"
               target="_blank"
               rel="noreferrer"
               className="competition__btn"
             >
-              <span>Register for 2026 Competition</span>
+              <span>2026 Gaming Competition</span>
               <ArrowRight size={18} />
             </a>
           </div>

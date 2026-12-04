@@ -2,7 +2,46 @@ import { ObjectId } from 'mongodb';
 import { readJsonBody, sendJson, verifyAdminRequest } from './_lib/auth.js';
 import { getLprCollection } from './_lib/db.js';
 
-const GRADE_ORDER = ['Grade 06', 'Grade 07', 'Grade 08', 'Grade 09', 'Grade 10', 'Grade 11'];
+const GRADE_ORDER = [
+  'Grade 09',
+  'Grade 10',
+  'Grade 11',
+  'Old Students',
+];
+const ALLOWED_STUDENT_GRADES = ['Grade 09', 'Grade 10', 'Grade 11'];
+
+function getCurrentSriLankaYear(date = new Date()) {
+  return Number(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Colombo',
+      year: 'numeric',
+    }).format(date)
+  );
+}
+
+function parseGradeNumber(grade = '') {
+  const match = String(grade).match(/(\d+)/);
+  return match ? Number.parseInt(match[1], 10) : 6;
+}
+
+function resolveCurrentGrade(doc) {
+  const baseGrade = doc.baseGrade || doc.grade || 'Grade 06';
+  const baseYear =
+    typeof doc.baseYear === 'number'
+      ? doc.baseYear
+      : doc.createdAt
+      ? getCurrentSriLankaYear(new Date(doc.createdAt))
+      : getCurrentSriLankaYear();
+
+  const currentYear = getCurrentSriLankaYear();
+  const yearsElapsed = Math.max(0, currentYear - baseYear);
+  const currentNum = parseGradeNumber(baseGrade) + yearsElapsed;
+
+  if (currentNum > 11) {
+    return 'Old Students';
+  }
+  return `Grade ${String(Math.max(9, currentNum)).padStart(2, '0')}`;
+}
 
 function getQueryParam(req, name) {
   if (req.query && req.query[name] !== undefined) {
@@ -46,12 +85,13 @@ function getLatestEntry(scores) {
 function serializeRecord(doc) {
   const scores = normalizeScores(doc);
   const latest = getLatestEntry(scores);
+  const currentGrade = resolveCurrentGrade(doc);
 
   return {
     id: doc._id.toString(),
     indexNo: doc.indexNo,
     name: doc.name,
-    grade: doc.grade,
+    grade: currentGrade,
     institute: doc.institute || '',
     scores,
     marks: latest ? Number(latest.marks) : null,
@@ -79,8 +119,8 @@ function validateStudentProfile(body, { allowAutoIndex = false } = {}) {
 
   if (!indexNo && !allowAutoIndex) return { error: 'Index number is required.' };
   if (!name) return { error: 'Student name is required.' };
-  if (!GRADE_ORDER.includes(grade)) {
-    return { error: 'Please select a valid grade (Grade 06 – 11).' };
+  if (!ALLOWED_STUDENT_GRADES.includes(grade)) {
+    return { error: 'Please select a valid grade (Grade 09 – 11).' };
   }
 
   return { data: { indexNo, name, grade, institute } };
@@ -94,14 +134,38 @@ export default async function handler(req, res) {
       const indexQuery = getQueryParam(req, 'index').trim().toUpperCase();
       const gradeQuery = getQueryParam(req, 'grade').trim();
 
-      const filter = {};
-      if (gradeQuery && gradeQuery !== 'All') {
-        filter.grade = gradeQuery;
+      const docs = await collection.find({}).toArray();
+
+      // Persist promoted grade / "Old Students" category in MongoDB when year rolls over
+      const syncOps = [];
+      for (const doc of docs) {
+        const computedGrade = resolveCurrentGrade(doc);
+        const expectedCategory = computedGrade === 'Old Students' ? 'Old Students' : 'Active';
+        if (doc.grade !== computedGrade || doc.category !== expectedCategory) {
+          syncOps.push({
+            updateOne: {
+              filter: { _id: doc._id },
+              update: { $set: { grade: computedGrade, category: expectedCategory } },
+            },
+          });
+        }
+      }
+      if (syncOps.length > 0) {
+        await collection.bulkWrite(syncOps);
       }
 
-      const docs = await collection.find(filter).toArray();
-      const records = docs.map(serializeRecord).sort((a, b) => {
-        const gradeDiff = GRADE_ORDER.indexOf(a.grade) - GRADE_ORDER.indexOf(b.grade);
+      let records = docs.map(serializeRecord);
+
+      if (gradeQuery && gradeQuery !== 'All') {
+        records = records.filter((r) => r.grade === gradeQuery);
+      }
+
+      records.sort((a, b) => {
+        const idxA = GRADE_ORDER.indexOf(a.grade);
+        const idxB = GRADE_ORDER.indexOf(b.grade);
+        const orderA = idxA === -1 ? 99 : idxA;
+        const orderB = idxB === -1 ? 99 : idxB;
+        const gradeDiff = orderA - orderB;
         if (gradeDiff !== 0) return gradeDiff;
         const marksA = a.marks ?? -1;
         const marksB = b.marks ?? -1;
@@ -208,8 +272,11 @@ export default async function handler(req, res) {
       }
 
       const now = new Date().toISOString();
+      const baseYear = getCurrentSriLankaYear();
       const doc = {
         ...data,
+        baseGrade: data.grade,
+        baseYear,
         scores: [],
         createdAt: now,
         updatedAt: now,
@@ -241,9 +308,10 @@ export default async function handler(req, res) {
       }
 
       const updatedAt = new Date().toISOString();
+      const baseYear = getCurrentSriLankaYear();
       const result = await collection.findOneAndUpdate(
         { _id: new ObjectId(id) },
-        { $set: { ...data, updatedAt } },
+        { $set: { ...data, baseGrade: data.grade, baseYear, updatedAt } },
         { returnDocument: 'after' }
       );
 

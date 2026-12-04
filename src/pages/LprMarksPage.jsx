@@ -2,7 +2,13 @@ import { useEffect, useState } from 'react';
 import { Award, GraduationCap, Search } from 'lucide-react';
 import './LprMarksPage.css';
 
-const GRADES = ['All', 'Grade 06', 'Grade 07', 'Grade 08', 'Grade 09', 'Grade 10', 'Grade 11'];
+const GRADES = [
+  'All',
+  'Grade 09',
+  'Grade 10',
+  'Grade 11',
+  'Old Students',
+];
 
 function getScoreBoxClass(marks) {
   if (marks >= 80) return 'lpr-box lpr-box--legend';

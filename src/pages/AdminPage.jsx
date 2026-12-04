@@ -14,7 +14,7 @@ import {
 import './AdminPage.css';
 
 const TOKEN_KEY = 'artofict_admin_token';
-const GRADES = ['Grade 06', 'Grade 07', 'Grade 08', 'Grade 09', 'Grade 10', 'Grade 11'];
+const GRADES = ['Grade 09', 'Grade 10', 'Grade 11'];
 const INSTITUTES = [
   'Eduflex Institute - Hungamalagama',
   'Unique Institute - Siripura',
@@ -569,6 +569,7 @@ export default function AdminPage() {
                     {g}
                   </option>
                 ))}
+                <option value="Old Students">Old Students</option>
               </select>
             </div>
           </div>

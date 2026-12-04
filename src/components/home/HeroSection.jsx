@@ -17,7 +17,7 @@ export default function HeroSection() {
           </div>
 
           <h1 className="hero__title">
-           ;dreKH yok {' '}
+           ;dlaIKh l,djla jk {' '}
             <span className="hero__title-accent">ICT</span> mx;sh'
           </h1>
 

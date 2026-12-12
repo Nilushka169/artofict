@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Award, GraduationCap, Search } from 'lucide-react';
+import { compareIndexNo } from '../utils/sortStudents';
 import './LprMarksPage.css';
 
 const GRADES = [
@@ -67,7 +68,9 @@ export default function LprMarksPage() {
 
   const groupedByGrade = GRADES.slice(1)
     .map((grade) => {
-      const items = filteredStudents.filter((s) => s.grade === grade);
+      const items = filteredStudents
+        .filter((s) => s.grade === grade)
+        .sort((a, b) => compareIndexNo(a.indexNo, b.indexNo));
       return {
         grade,
         items,

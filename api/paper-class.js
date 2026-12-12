@@ -83,10 +83,10 @@ export default async function handler(req, res) {
       records.sort((a, b) => {
         const dateDiff = String(b.date || '').localeCompare(String(a.date || ''));
         if (dateDiff !== 0) return dateDiff;
-        const marksA = a.marks ?? -1;
-        const marksB = b.marks ?? -1;
-        if (marksB !== marksA) return marksB - marksA;
-        return a.indexNo.localeCompare(b.indexNo);
+        return String(a.indexNo || '').localeCompare(String(b.indexNo || ''), undefined, {
+          numeric: true,
+          sensitivity: 'base',
+        });
       });
 
       const allDocs = await paperCol.find({}, { projection: { date: 1, marks: 1 } }).toArray();

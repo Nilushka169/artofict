@@ -167,10 +167,10 @@ export default async function handler(req, res) {
         const orderB = idxB === -1 ? 99 : idxB;
         const gradeDiff = orderA - orderB;
         if (gradeDiff !== 0) return gradeDiff;
-        const marksA = a.marks ?? -1;
-        const marksB = b.marks ?? -1;
-        if (marksB !== marksA) return marksB - marksA;
-        return a.indexNo.localeCompare(b.indexNo);
+        return String(a.indexNo || '').localeCompare(String(b.indexNo || ''), undefined, {
+          numeric: true,
+          sensitivity: 'base',
+        });
       });
 
       if (indexQuery) {

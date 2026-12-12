@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState } from 'react';
 import { ChevronDown, ChevronRight, FileCheck2, GraduationCap, Search } from 'lucide-react';
+import { compareIndexNo } from '../utils/sortStudents';
 import './LprMarksPage.css';
 
 const GRADES = ['All', 'Grade 09', 'Grade 10', 'Grade 11'];
@@ -73,9 +74,17 @@ export default function PaperClassPage() {
         acc[rec.indexNo].entries.push(rec);
         return acc;
       }, {});
+      const students = Object.values(studentsMap)
+        .map((student) => ({
+          ...student,
+          entries: [...student.entries].sort((a, b) =>
+            String(b.date || '').localeCompare(String(a.date || ''))
+          ),
+        }))
+        .sort((a, b) => compareIndexNo(a.indexNo, b.indexNo));
       return {
         grade,
-        students: Object.values(studentsMap),
+        students,
       };
     })
     .filter((g) => g.students.length > 0);

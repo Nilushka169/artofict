@@ -370,6 +370,181 @@
   color: var(--text-muted);
 }
 
+/* Admin Section Tabs (LPR Marks / Paper Class) */
+.admin-tabs {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-pill);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-tab--active {
+  background: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow);
+}
+
+/* Clean Attendance & Payment Toggle Pills */
+.admin-toggle-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-toggle-btn {
+  flex: 1;
+  padding: 0.68rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-toggle-btn--ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #065f46;
+}
+
+.admin-toggle-btn--warn {
+  background: rgba(230, 48, 48, 0.12);
+  border-color: rgba(230, 48, 48, 0.38);
+  color: #b91c1c;
+}
+
+.admin-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.admin-status-chip:hover {
+  transform: translateY(-1px);
+}
+
+.admin-status-chip--ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #065f46;
+}
+
+.admin-status-chip--warn {
+  background: rgba(230, 48, 48, 0.12);
+  border-color: rgba(230, 48, 48, 0.32);
+  color: #b91c1c;
+}
+
+.admin-marks-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.admin-marks-slash {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.admin-marks-preview {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+/* Expandable Student Section */
+.expand-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.expand-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.expand-detail-cell {
+  padding: 0 !important;
+  background: var(--bg-subtle) !important;
+}
+
+.expand-detail-list {
+  padding: 0.85rem 1.25rem 1rem 3.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.expand-detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+}
+
+.expand-detail-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  font-size: 0.88rem;
+}
+
+.expand-detail-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 @media (max-width: 900px) {
   .admin-form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

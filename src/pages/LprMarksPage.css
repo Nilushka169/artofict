@@ -12,6 +12,14 @@
   margin: 0 auto 2.25rem;
 }
 
+.lpr-page .section-title {
+  font-family: var(--font-heading);
+}
+
+.lpr-page .section-subtitle {
+  font-family: var(--font-sans);
+}
+
 .lpr-search-card {
   max-width: 720px;
   margin: 0 auto 2.25rem;

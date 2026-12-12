@@ -5,6 +5,7 @@ import './Navbar.css';
 
 const NAV_LINKS = [
   { label: 'LPR Marks', to: '/lpr-marks' },
+  { label: 'Paper Class', to: '/paper-class' },
   { label: 'O/L Marks', hash: '#results' },
   { label: 'Timetable', hash: '#timetable' },
   { label: 'Gallery', hash: '#gallery' },

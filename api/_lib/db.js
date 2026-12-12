@@ -1,9 +1,8 @@
 import { MongoClient } from 'mongodb';
 
 const DB_NAME = process.env.MONGODB_DB || 'artofict';
-const COLLECTION_NAME = 'lpr_marks';
 
-export async function getLprCollection() {
+async function getDb() {
   const uri = process.env.MONGODB_URI;
   if (!uri) {
     throw new Error('MONGODB_URI is not configured in environment variables.');
@@ -15,6 +14,15 @@ export async function getLprCollection() {
   }
 
   const client = await globalThis.__artofictMongoPromise;
-  const db = client.db(DB_NAME);
-  return db.collection(COLLECTION_NAME);
+  return client.db(DB_NAME);
+}
+
+export async function getLprCollection() {
+  const db = await getDb();
+  return db.collection('lpr_marks');
+}
+
+export async function getPaperClassCollection() {
+  const db = await getDb();
+  return db.collection('paper_class_records');
 }
